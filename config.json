@@ -1,0 +1,25 @@
+{
+  "title": "MY RIG — LIVE",
+  "subtitle": null,
+  "footer": "built with the 2Wild dashboard",
+  "port": 8888,
+  "poll_interval": 1.0,
+
+  "cpu_sensor": "auto",
+
+  "cooler": {
+    "type": "auto",
+    "cache": "/tmp/kraken.json",
+    "name": "Liquid Cooler"
+  },
+
+  "vllm_endpoints": [
+    {
+      "label": "vLLM",
+      "metrics_url": "http://localhost:8000/metrics",
+      "gpu_indices": [0],
+      "backend_note": "vLLM",
+      "endpoint_label": ":8000 · GPU 0"
+    }
+  ]
+}

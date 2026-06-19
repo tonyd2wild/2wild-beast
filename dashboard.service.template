@@ -1,0 +1,34 @@
+# systemd unit for the rig dashboard.
+#
+# HOW TO INSTALL:
+#   1. Replace the two placeholders below:
+#        {{USER}}     -> the Linux user that owns this directory (e.g. `whoami`)
+#        {{WORKDIR}}  -> the absolute path to this repo (e.g. /home/you/2wild-dashboard)
+#      One-liner that does both and writes the unit:
+#        sed "s/{{USER}}/$(whoami)/g; s|{{WORKDIR}}|$(pwd)|g" dashboard.service.template \
+#          | sudo tee /etc/systemd/system/dashboard.service
+#   2. Make sure the venv exists first:  bash setup.sh
+#   3. Enable + start:
+#        sudo systemctl daemon-reload
+#        sudo systemctl enable --now dashboard
+#   4. Check it:  systemctl status dashboard   ·   open http://localhost:8888
+#
+# The dashboard serves on the port set in config.json (default 8888). ExecStart runs
+# the venv's uvicorn against dashboard:app; the app itself also honors config.port when
+# launched directly via `python dashboard.py`, but this unit pins 8888 — change the
+# --port below if you changed the config port.
+
+[Unit]
+Description=Rig monitor dashboard (2Wild)
+After=network.target
+
+[Service]
+Type=simple
+User={{USER}}
+WorkingDirectory={{WORKDIR}}
+ExecStart={{WORKDIR}}/venv/bin/uvicorn dashboard:app --host 0.0.0.0 --port 8888 --log-level warning
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target
